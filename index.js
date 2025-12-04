@@ -8,7 +8,10 @@ app.use(cors({ origin: "http://localhost:5173", methods: ["GET", "POST"] }));
 
 const server = http.createServer(app);
 const io = new Server(server, {
-  cors: { origin: "http://localhost:5173", methods: ["GET", "POST"] }
+  cors: {
+    origin: "*",  // 중요: "*"는 '모든 주소 허용'이라는 뜻입니다. (MVP니까 이렇게 해도 괜찮아요!)
+    methods: ["GET", "POST"]
+  }
 });
 
 // [중요] 접속한 플레이어들의 정보를 저장할 객체 (서버 메모리)
@@ -70,4 +73,5 @@ io.on('connection', (socket) => {
 
 server.listen(3001, () => {
   console.log('--- 다중 접속 서버 실행 중 (Port 3001) ---');
+
 });
